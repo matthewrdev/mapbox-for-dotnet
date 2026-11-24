@@ -15,18 +15,14 @@ jobs:
     steps:
     - uses: actions/checkout@v3
 
-    - name: Install Xamarin.iOS package using Homebrew
-      run: |
-        brew install --cask xamarin-ios
-
-    - name: Setup .NET Core SDK 8.x
+    - name: Setup .NET 11 SDK
       uses: actions/setup-dotnet@v3
       with:
-        dotnet-version: '8.0'
+        dotnet-version: '11.0.100'
 
     - name: Install ios workload
       run: |
-        dotnet workload install ios
+        dotnet workload install ios --version 11.0.100.1
 
     - name: Build
       run: |

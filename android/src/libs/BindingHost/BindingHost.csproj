@@ -4,13 +4,13 @@
   <Import Project="$(BindingArtifactPropsPath)" Condition=" '$(BindingArtifactPropsPath)' != '' and Exists('$(BindingArtifactPropsPath)')" />
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
     <IsPackable>false</IsPackable>
     <PreserveCompilationContext>true</PreserveCompilationContext>
   </PropertyGroup>
   <PropertyGroup>
-    <AndroidTargetSdkVersion>36</AndroidTargetSdkVersion>
+    <AndroidTargetSdkVersion>37</AndroidTargetSdkVersion>
     <AndroidSdkDirectory Condition=" '$(AndroidSdkDirectory)' == '' and '$(OS)' == 'Unix' ">$(Home)/Library/Android/sdk</AndroidSdkDirectory>
     <AndroidSdkDirectory Condition=" '$(AndroidSdkDirectory)' == '' and '$(OS)' != 'Unix' ">$(UserProfile)/AppData/Local/Android/sdk</AndroidSdkDirectory>
   </PropertyGroup>  

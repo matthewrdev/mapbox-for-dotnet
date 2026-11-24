@@ -4,7 +4,7 @@
   </Target>
 
   <PropertyGroup>
-    <TargetFramework>net10.0-android</TargetFramework>
+    <TargetFramework>net11.0-android</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsBindingProject>true</IsBindingProject>
@@ -21,10 +21,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <_TargetFrameworkNugetBuildFolders Include="build\net8.0-android34.0" />
-    <_TargetFrameworkNugetBuildFolders Include="buildTransitive\net8.0-android34.0" />
-    <_TargetFrameworkNugetBuildFolders Include="build\net10.0-android36.0" />
-    <_TargetFrameworkNugetBuildFolders Include="buildTransitive\net10.0-android36.0" />
+    <_TargetFrameworkNugetBuildFolders Include="build\net11.0-android37.0" />
+    <_TargetFrameworkNugetBuildFolders Include="buildTransitive\net11.0-android37.0" />
     <AndroidNamespaceReplacement Include="Kotlinx" Replacement="KotlinX" Visible="false" />
     <PackageReference Include="Dependencies.Gradle" Version="8.6.0.3" />
     <TransformFile Include="$(MSBuildThisFileDirectory)Metadata.common.xml">

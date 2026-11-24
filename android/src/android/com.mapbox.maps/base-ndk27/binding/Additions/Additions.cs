@@ -289,6 +289,13 @@ namespace Com.Mapbox.Maps.Plugins.Scalebar.Generated
 
 namespace Com.Mapbox.Maps.Interactions.Standard.Generated
 {
+    partial class StandardIndoorLabels
+    {
+        public override global::Java.Lang.Object GetFeaturesetFeature(global::Com.Mapbox.Geojson.Feature feature, string? featureNamespace, global::Com.Mapbox.Bindgen.Value rawState)
+            => GetFeaturesetFeatureX(feature, featureNamespace, rawState);
+        public override global::Java.Lang.Object GetFeatureState(global::Com.Mapbox.Bindgen.Value rawState)
+            => GetFeatureStateX(rawState);
+    }
     partial class StandardBuildings
     {
         public override unsafe global::Java.Lang.Object GetFeaturesetFeature(global::Com.Mapbox.Geojson.Feature feature, string? featureNamespace, global::Com.Mapbox.Bindgen.Value rawState)

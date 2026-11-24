@@ -1,4 +1,5 @@
 {
   "revision": 17,
-  "runtimeDependenciesAsCompile": true
+  "runtimeDependenciesAsCompile": true,
+  "nugetVersion": "1.2.0.5"
 }

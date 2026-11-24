@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <metadata>
 	<attr
 		path="/api/package[@name='com.mapbox.maps.plugin.annotation.generated']/class[substring(@name, string-length(@name) - string-length('AnnotationOptions') + 1)]/method[@name='build' and count(parameter)=2]"
@@ -14,7 +14,7 @@
 		name="managedName">DoCreateDragLayer</attr>
 	<remove-node path="//implements[@name='com.mapbox.maps.plugin.annotation.OnAnnotationClickListener']" />
 	<add-node path="/api/package[@name='com.mapbox.maps.plugin.annotation.generated']/interface[@name='OnCircleAnnotationClickListener']">
-		<method abstract="true" deprecated="not deprecated" final="false" name="onAnnotationClick" jni-signature="(LLcom/mapbox/maps/plugin/annotation/generated/CircleAnnotation;)Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public">
+		<method abstract="true" deprecated="not deprecated" final="false" name="onAnnotationClick" jni-signature="(Lcom/mapbox/maps/plugin/annotation/generated/CircleAnnotation;)Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public">
 			<parameter name="annotation" type="com.mapbox.maps.plugin.annotation.generated.CircleAnnotation" jni-type="Lcom/mapbox/maps/plugin/annotation/generated/CircleAnnotation;" not-null="true" />
 		</method>
 	</add-node>

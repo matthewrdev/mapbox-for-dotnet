@@ -1159,9 +1159,5 @@ namespace MapboxCommon
 		[DesignatedInitializer]
 		NativeHandle Constructor (NSData data);
 
-		// -(instancetype _Nonnull)initWithBytesNoCopy:(void * _Nonnull)bytesNoCopy count:(NSInteger)count deallocator:(void (^ _Nonnull)(void * _Nonnull, NSInteger))deallocator __attribute__((objc_designated_initializer));
-		[Export ("initWithBytesNoCopy:count:deallocator:")]
-		[DesignatedInitializer]
-		unsafe NativeHandle Constructor (NSObject bytesNoCopy, nint count, Action<NSObject, nint> deallocator);
 	}
 }

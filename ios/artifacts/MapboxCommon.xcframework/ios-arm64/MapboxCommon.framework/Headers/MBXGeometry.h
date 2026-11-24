@@ -16,25 +16,27 @@ typedef enum {
 } MBXGeometryType NS_SWIFT_NAME(GeometryType);
 
 NS_SWIFT_NAME(Geometry)
-__attribute__((visibility ("default")))
-@interface MBXGeometry: NSObject
+__attribute__((visibility("default")))
+@interface MBXGeometry : NSObject<NSCopying>
 
-@property (readonly, assign) MBXGeometryType geometryType;
-@property (readonly, assign, nonnull) void *geometry;
+@property(readonly) MBXGeometryType geometryType;
+@property(readonly, nonnull) void *geometry;
 
-- (instancetype _Nonnull )initWithPoint:(NSValue* _Nonnull )location;
-- (instancetype _Nonnull )initWithLine:(NSArray<NSValue*>* _Nonnull )locations;
-- (instancetype _Nonnull )initWithPolygon:(NSArray<NSArray<NSValue*> *> *_Nonnull)locations;
-- (instancetype _Nonnull )initWithMultiPoint:(NSArray<NSValue*>* _Nonnull )locations;
-- (instancetype _Nonnull )initWithMultiLine:(NSArray<NSArray<NSValue*> *> *_Nonnull)locations;
-- (instancetype _Nonnull )initWithMultiPolygon:(NSArray<NSArray<NSArray<NSValue*> *> *> * _Nonnull )locations;
-- (instancetype _Nonnull )initWithGeometryCollection:(NSArray<MBXGeometry*> *_Nonnull)geometries;
+- (nonnull instancetype)initWithPoint:(nonnull NSValue *)point;
+- (nonnull instancetype)initWithLine:(nonnull NSArray<NSValue *> *)points;
+- (nonnull instancetype)initWithPolygon:(nonnull NSArray<NSArray<NSValue *> *> *)rings;
+- (nonnull instancetype)initWithMultiPoint:(nonnull NSArray<NSValue *> *)points;
+- (nonnull instancetype)initWithMultiLine:(nonnull NSArray<NSArray<NSValue *> *> *)lines;
+- (nonnull instancetype)initWithMultiPolygon:(nonnull NSArray<NSArray<NSArray<NSValue *> *> *> *)polygons;
+- (nonnull instancetype)initWithGeometryCollection:(nonnull NSArray<MBXGeometry *> *)members;
 
--(nullable NSValue* )extractLocations;
--(nullable NSArray<NSValue*>* )extractLocationsArray;
--(nullable NSArray<NSArray<NSValue*> *> *)extractLocations2DArray;
--(nullable NSArray<NSArray<NSArray<NSValue*> *> *> *)extractLocations3DArray;
--(nullable NSArray<MBXGeometry*> *)extractGeometriesArray;
+- (BOOL)isEqualToGeometry:(nonnull MBXGeometry *)other;
+
+- (NSValue *_Nullable)extractLocations;
+- (NSArray<NSValue *> *_Nullable)extractLocationsArray;
+- (NSArray<NSArray<NSValue *> *> *_Nullable)extractLocations2DArray;
+- (NSArray<NSArray<NSArray<NSValue *> *> *> *_Nullable)extractLocations3DArray;
+- (NSArray<MBXGeometry *> *_Nullable)extractGeometriesArray;
 
 @end
 

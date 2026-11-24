@@ -10,8 +10,8 @@
       <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup>
-    <_NativeVersion>11.23.0</_NativeVersion>
-    <_NugetRevision>2</_NugetRevision>
+    <_NativeVersion>11.35.2</_NativeVersion>
+    <_NugetRevision>1</_NugetRevision>
     <_NugetSuffix></_NugetSuffix>
     <_NugetVersion>$(_NativeVersion).$(_NugetRevision)$(_NugetSuffix)</_NugetVersion>
   </PropertyGroup>

@@ -1,0 +1,1624 @@
+--- a/Annotations/Generated/TMBCircleAnnotation.swift
++++ b/Annotations/Generated/TMBCircleAnnotation.swift
+@@ -1,3 +1,6 @@
++import Foundation
++import CoreLocation
++import MapboxCoreMaps
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Annotations/Generated/TMBCircleAnnotationManager.swift
++++ b/Annotations/Generated/TMBCircleAnnotationManager.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import os
+--- a/Annotations/Generated/TMBPointAnnotation.swift
++++ b/Annotations/Generated/TMBPointAnnotation.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Annotations/Generated/TMBPointAnnotationImage.swift
++++ b/Annotations/Generated/TMBPointAnnotationImage.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import UIKit
+ import MapboxMaps
+ 
+--- a/Annotations/Generated/TMBPointAnnotationManager.swift
++++ b/Annotations/Generated/TMBPointAnnotationManager.swift
+@@ -1,3 +1,7 @@
++import UIKit
++import CoreLocation
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Annotations/Generated/TMBPolygonAnnotation.swift
++++ b/Annotations/Generated/TMBPolygonAnnotation.swift
+@@ -1,3 +1,6 @@
++import Foundation
++import CoreLocation
++import MapboxCoreMaps
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Annotations/Generated/TMBPolygonAnnotationManager.swift
++++ b/Annotations/Generated/TMBPolygonAnnotationManager.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import os
+--- a/Annotations/Generated/TMBPolylineAnnotation.swift
++++ b/Annotations/Generated/TMBPolylineAnnotation.swift
+@@ -1,3 +1,7 @@
++import Foundation
++import CoreLocation
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Annotations/Generated/TMBPolylineAnnotationManager.swift
++++ b/Annotations/Generated/TMBPolylineAnnotationManager.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import os
+--- a/Annotations/MapViewExtentions.ViewAnnotations.swift
++++ b/Annotations/MapViewExtentions.ViewAnnotations.swift
+@@ -1 +1,7 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ 
+--- a/Annotations/TMBAnnotatedFeature.swift
++++ b/Annotations/TMBAnnotatedFeature.swift
+@@ -1,3 +1,7 @@
++import Foundation
++import UIKit
++import CoreLocation
++import Turf
+ import MapboxCoreMaps
+ import MapboxMaps
+ import MapboxCommon
+--- a/Annotations/TMBAnnotation.swift
++++ b/Annotations/TMBAnnotation.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCoreMaps
++import Turf
+ import MapboxCommon
+ 
+ @objc
+--- a/Annotations/TMBAnnotationManager.swift
++++ b/Annotations/TMBAnnotationManager.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  AnnotationManager.swift
+ //  MapboxMapObjC
+--- a/Annotations/TMBAnnotationOrchestrator.swift
++++ b/Annotations/TMBAnnotationOrchestrator.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc
+--- a/Annotations/TMBClusterOptions.swift
++++ b/Annotations/TMBClusterOptions.swift
+@@ -1,3 +1,7 @@
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBClusterOptions.swift
+ //  MapboxMapObjC
+--- a/Annotations/TMBViewAnnotation.swift
++++ b/Annotations/TMBViewAnnotation.swift
+@@ -1,3 +1,6 @@
++import Foundation
++import CoreLocation
++import Turf
+ import UIKit
+ import MapboxCoreMaps
+ import MapboxCommon
+--- a/Annotations/TMBViewAnnotationManager.swift
++++ b/Annotations/TMBViewAnnotationManager.swift
+@@ -1,3 +1,7 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import Turf
+ import MapboxMaps
+ import MapboxCoreMaps
+ import UIKit
+--- a/Annotations/TMBViewAnnotationOptions.swift
++++ b/Annotations/TMBViewAnnotationOptions.swift
+@@ -1,3 +1,6 @@
++import Foundation
++import CoreLocation
++import MapboxCoreMaps
+ import UIKit
+ import Turf
+ import MapboxMaps
+--- a/Camera/TMBAnimationOwner.swift
++++ b/Camera/TMBAnimationOwner.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc open class TMBAnimationOwner: NSObject {
+--- a/Camera/TMBBasicCameraAnimator.swift
++++ b/Camera/TMBBasicCameraAnimator.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import UIKit
+ import MapboxMaps
+ 
+--- a/Camera/TMBCameraAnimationsManager.swift
++++ b/Camera/TMBCameraAnimationsManager.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ import UIKit
+ 
+--- a/Camera/TMBCameraAnimator.swift
++++ b/Camera/TMBCameraAnimator.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Camera/TMBCameraTransition.swift
++++ b/Camera/TMBCameraTransition.swift
+@@ -1,3 +1,7 @@
++import Foundation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import UIKit
+ import MapboxMaps
+ 
+--- a/Camera/TMBFlyToCameraAnimator.swift
++++ b/Camera/TMBFlyToCameraAnimator.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import UIKit
+ import MapboxMaps
+ 
+--- a/Enums/NamedString.swift
++++ b/Enums/NamedString.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ @objc
+ public protocol NamedString {
+     @objc
+--- a/Enums/PuckBearingSource.swift
++++ b/Enums/PuckBearingSource.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc public enum TMBPuckBearingSource : Int {
+@@ -6,7 +12,7 @@
+ }
+ 
+ extension TMBPuckBearingSource {
+-    func swiftOnly() -> PuckBearingSource {
++    func swiftOnly() -> PuckBearing {
+         switch(self) {
+         case .heading: return .heading
+         case .course: return .course
+--- a/Expressions/TMBExpressionExtensions.swift
++++ b/Expressions/TMBExpressionExtensions.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ @objc extension TMBExpression {
+     public class func subtract() -> TMBExpression {
+--- a/Foundation/CameraOptionsExtensions.swift
++++ b/Foundation/CameraOptionsExtensions.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Foundation/Extensions/Core/TMBSlot.swift
++++ b/Foundation/Extensions/Core/TMBSlot.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Foundation/Extensions/Core/TMBTransitionOptions.swift
++++ b/Foundation/Extensions/Core/TMBTransitionOptions.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBTransitionOptions.swift
+ //  MapboxMapObjC
+@@ -8,7 +13,7 @@
+ import Foundation
+ import MapboxMaps
+ 
+-extension TransitionOptions {
++extension MapboxMaps.TransitionOptions {
+     internal init(_ objValue: MapboxCoreMaps.TransitionOptions) {
+         self.init(duration: objValue.__duration?.doubleValue,
+                   delay: objValue.__delay?.doubleValue,
+@@ -17,7 +22,7 @@
+ }
+ 
+ extension MapboxCoreMaps.TransitionOptions {
+-    internal convenience init(_ swiftValue: TransitionOptions) {
++    internal convenience init(_ swiftValue: MapboxMaps.TransitionOptions) {
+         self.init(__duration: swiftValue.duration.map(NSNumber.init(value:)),
+                   delay: swiftValue.delay.map(NSNumber.init(value:)),
+                   enablePlacementTransitions: swiftValue.enablePlacementTransitions.map(NSNumber.init(value:)))
+--- a/Foundation/MapInitOptionsExtensions.swift
++++ b/Foundation/MapInitOptionsExtensions.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Foundation/MapViewExtensions.swift
++++ b/Foundation/MapViewExtensions.swift
+@@ -1,3 +1,7 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
+ import MapboxMaps
+ import Turf
+ @_implementationOnly import MapboxCoreMaps_Private
+--- a/Foundation/TMBCameraBounds.swift
++++ b/Foundation/TMBCameraBounds.swift
+@@ -1,3 +1,7 @@
++import UIKit
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Foundation/TMBCameraBoundsOptions.swift
++++ b/Foundation/TMBCameraBoundsOptions.swift
+@@ -1,3 +1,7 @@
++import UIKit
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Foundation/TMBCameraChanged.swift
++++ b/Foundation/TMBCameraChanged.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBCameraChanged.swift
+ //  MapboxMapObjC
+--- a/Foundation/TMBCameraOptions.swift
++++ b/Foundation/TMBCameraOptions.swift
+@@ -1,3 +1,6 @@
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ import CoreLocation
+--- a/Foundation/TMBCameraState.swift
++++ b/Foundation/TMBCameraState.swift
+@@ -1,3 +1,6 @@
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ import CoreLocation
+--- a/Foundation/TMBCancelable.swift
++++ b/Foundation/TMBCancelable.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc
+--- a/Foundation/TMBMapboxMap.swift
++++ b/Foundation/TMBMapboxMap.swift
+@@ -1,3 +1,6 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
+ // swiftlint:disable file_length
+ import MapboxCoreMaps
+ import MapboxMaps
+--- a/Foundation/TMBProjection.swift
++++ b/Foundation/TMBProjection.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import UIKit
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import CoreLocation
+ import MapboxMaps
+ 
+--- a/Foundation/Turf/TMBLineString.swift
++++ b/Foundation/Turf/TMBLineString.swift
+@@ -1,3 +1,6 @@
++import Foundation
++import UIKit
++import MapboxCoreMaps
+ import CoreLocation
+ import Turf
+ import MapboxCommon
+--- a/Foundation/Turf/TMBPoint.swift
++++ b/Foundation/Turf/TMBPoint.swift
+@@ -1,3 +1,6 @@
++import Foundation
++import UIKit
++import MapboxCoreMaps
+ import CoreLocation
+ import Turf
+ import MapboxCommon
+--- a/Foundation/Turf/TMBPolygon.swift
++++ b/Foundation/Turf/TMBPolygon.swift
+@@ -1,3 +1,6 @@
++import Foundation
++import UIKit
++import MapboxCoreMaps
+ import CoreLocation
+ import Turf
+ import MapboxCommon
+--- a/Foundation/Turf/TMBPolygonRing.swift
++++ b/Foundation/Turf/TMBPolygonRing.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
+ import Turf
+ 
+ /**
+--- a/Foundation/Utils/TMBMapViewDebugOptions.swift
++++ b/Foundation/Utils/TMBMapViewDebugOptions.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Geojson/Geometry.Extensions.swift
++++ b/Geojson/Geometry.Extensions.swift
+@@ -1,3 +1,7 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCoreMaps
+ import Turf
+ import MapboxMaps
+ import MapboxCommon
+--- a/Geojson/GeometryHelper.swift
++++ b/Geojson/GeometryHelper.swift
+@@ -1,3 +1,7 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCoreMaps
+ import MapboxCommon
+ import Turf
+ 
+--- a/Gestures/TMBGestureManager.swift
++++ b/Gestures/TMBGestureManager.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc
+--- a/Gestures/TMBGestureOptions.swift
++++ b/Gestures/TMBGestureOptions.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import UIKit
+ import MapboxMaps
+ 
+--- a/Gestures/TMBGestureType.swift
++++ b/Gestures/TMBGestureType.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc public enum TMBGestureType: Int {
+--- a/Gestures/TMBMapContentGestureContext.swift
++++ b/Gestures/TMBMapContentGestureContext.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import UIKit
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import CoreLocation
+ import MapboxMaps
+ 
+--- a/Location/Puck/TMBPuckRenderingData.swift
++++ b/Location/Puck/TMBPuckRenderingData.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ /// Represents the interpolated data ready to render the user location puck.
+--- a/Location/Puck/TMBPuckType.swift
++++ b/Location/Puck/TMBPuckType.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import UIKit
+ import MapboxMaps
+ 
+--- a/Location/TMBAppleLocationProvider.swift
++++ b/Location/TMBAppleLocationProvider.swift
+@@ -1,3 +1,7 @@
++import UIKit
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ import CoreLocation
+--- a/Location/TMBHeading.swift
++++ b/Location/TMBHeading.swift
+@@ -1,3 +1,7 @@
++import UIKit
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Location/TMBHeadingProvider.swift
++++ b/Location/TMBHeadingProvider.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ /// Listens to ``HeadingProvider``'s updates.
+--- a/Location/TMBLocationManager.swift
++++ b/Location/TMBLocationManager.swift
+@@ -1,3 +1,6 @@
++import Foundation
++import MapboxCoreMaps
++import Turf
+ import CoreLocation
+ import MapboxMaps
+ 
+--- a/Location/TMBLocationOptions.swift
++++ b/Location/TMBLocationOptions.swift
+@@ -1,3 +1,7 @@
++import UIKit
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/NSNumberExtensions.swift
++++ b/NSNumberExtensions.swift
+@@ -1,3 +1,7 @@
++import UIKit
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import CoreLocation
+ import CoreGraphics
+--- a/Offline/OfflineManagerExtensions.swift
++++ b/Offline/OfflineManagerExtensions.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import Turf
+ import MapboxCoreMaps
+ import MapboxMaps
+ 
+--- a/Offline/TMBTileStoreObserver.swift
++++ b/Offline/TMBTileStoreObserver.swift
+@@ -1,3 +1,7 @@
++import UIKit
++import CoreLocation
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ import MapboxCommon
+--- a/Offline/TileStoreExtensions.swift
++++ b/Offline/TileStoreExtensions.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import Turf
+ import MapboxCoreMaps
+ import MapboxMaps
+ 
+--- a/Ornaments/Compass/TMBCompassDirectionFormatter.swift
++++ b/Ornaments/Compass/TMBCompassDirectionFormatter.swift
+@@ -1,3 +1,7 @@
++import UIKit
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Ornaments/TMBOrnamentOptions.swift
++++ b/Ornaments/TMBOrnamentOptions.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import UIKit
+ import MapboxMaps
+ 
+--- a/Ornaments/TMBOrnamentsManager.swift
++++ b/Ornaments/TMBOrnamentsManager.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import UIKit
+ import MapboxMaps
+ 
+--- a/Ornaments/TMBOrnamentsManagerExtensions.swift
++++ b/Ornaments/TMBOrnamentsManagerExtensions.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc
+--- a/Style/BuiltInStyles.swift
++++ b/Style/BuiltInStyles.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ @objc
+ open class BuiltInStyles : NSObject {
+--- a/Style/Generated/Expressions/TMBAllExpressions.swift
++++ b/Style/Generated/Expressions/TMBAllExpressions.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBBackgroundLayer.swift
++++ b/Style/Generated/Layers/TMBBackgroundLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBCircleLayer.swift
++++ b/Style/Generated/Layers/TMBCircleLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBFillExtrusionLayer.swift
++++ b/Style/Generated/Layers/TMBFillExtrusionLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBFillLayer.swift
++++ b/Style/Generated/Layers/TMBFillLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBHeatmapLayer.swift
++++ b/Style/Generated/Layers/TMBHeatmapLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBHillshadeLayer.swift
++++ b/Style/Generated/Layers/TMBHillshadeLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBLayerPosition.swift
++++ b/Style/Generated/Layers/TMBLayerPosition.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc open class TMBLayerPosition : NSObject {
+--- a/Style/Generated/Layers/TMBLineLayer.swift
++++ b/Style/Generated/Layers/TMBLineLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBLocationIndicatorLayer.swift
++++ b/Style/Generated/Layers/TMBLocationIndicatorLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBModelLayer.swift
++++ b/Style/Generated/Layers/TMBModelLayer.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+@@ -118,7 +123,7 @@
+ @objc public var  modelType: TMBValue?
+ 
+ 
+-    @objc public init(id : String, source : String) {
++    @objc public init(id : String, source : String?) {
+         self.id = id
+         self.source = source
+         self.type = TMBLayerType.model
+@@ -128,7 +133,7 @@
+ extension TMBModelLayer {
+     func unwrap() -> ModelLayer {
+         var result = ModelLayer(id: self.id,
+-            source: self.source)
++            source: self.source ?? "")
+ 
+         self.mapTo(&result)
+ 
+@@ -174,7 +179,7 @@
+ extension ModelLayer {
+     func wrap() -> TMBModelLayer {
+         var result = TMBModelLayer(id: self.id,
+-          source: self.source)
++          source: self.source ?? "")
+ 
+         self.mapTo(&result)
+ 
+--- a/Style/Generated/Layers/TMBRasterLayer.swift
++++ b/Style/Generated/Layers/TMBRasterLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBSkyLayer.swift
++++ b/Style/Generated/Layers/TMBSkyLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBSlotLayer.swift
++++ b/Style/Generated/Layers/TMBSlotLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Layers/TMBSymbolLayer.swift
++++ b/Style/Generated/Layers/TMBSymbolLayer.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import UIKit
+ import MapboxMaps
+--- a/Style/Generated/Light/TMBAmbientLight.swift
++++ b/Style/Generated/Light/TMBAmbientLight.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/Generated/Light/TMBDirectionalLight.swift
++++ b/Style/Generated/Light/TMBDirectionalLight.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/Generated/Light/TMBFlatLight.swift
++++ b/Style/Generated/Light/TMBFlatLight.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/Generated/Properties/TMBProperties.swift
++++ b/Style/Generated/Properties/TMBProperties.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/Generated/Sources/TMBGeoJSONSource.swift
++++ b/Style/Generated/Sources/TMBGeoJSONSource.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/Generated/Sources/TMBImageSource.swift
++++ b/Style/Generated/Sources/TMBImageSource.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/Generated/Sources/TMBRasterDemSource.swift
++++ b/Style/Generated/Sources/TMBRasterDemSource.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/Generated/Sources/TMBRasterSource.swift
++++ b/Style/Generated/Sources/TMBRasterSource.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/Generated/Sources/TMBSourceProperties.swift
++++ b/Style/Generated/Sources/TMBSourceProperties.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/Generated/Sources/TMBVectorSource.swift
++++ b/Style/Generated/Sources/TMBVectorSource.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/TMBAtmosphere.swift
++++ b/Style/TMBAtmosphere.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/TMBLayer.swift
++++ b/Style/TMBLayer.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc public protocol TMBLayer {
+--- a/Style/TMBLayerInfo.swift
++++ b/Style/TMBLayerInfo.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ /// Information about a layer
+ @objc open class TMBLayerInfo: NSObject {
+--- a/Style/TMBLayerType.swift
++++ b/Style/TMBLayerType.swift
+@@ -1,5 +1,10 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+-import MapboxMaps
++@_spi(Experimental) import MapboxMaps
+ 
+ 
+ /// Struct of supported Layer rendering types
+@@ -61,6 +66,8 @@
+ 
+     /// Layer representing a place for other layers.
+     @objc public static let slot = TMBLayerType(origin: LayerType.slot)
++
++    @objc public static let model = TMBLayerType(origin: LayerType.model)
+ 
+     /// Layer used for a 3D model
+ }
+--- a/Style/TMBLightInfo.swift
++++ b/Style/TMBLightInfo.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Style/TMBLightType.swift
++++ b/Style/TMBLightType.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Style/TMBModelSource.swift
++++ b/Style/TMBModelSource.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ /// A structure represeting a Model
+ 
+ import MapboxMaps
+--- a/Style/TMBSource.swift
++++ b/Style/TMBSource.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc public protocol TMBSource {
+--- a/Style/TMBSourceInfo.swift
++++ b/Style/TMBSourceInfo.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ /// Information about a Source
+--- a/Style/TMBSourceType.swift
++++ b/Style/TMBSourceType.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Style/TMBStyleManager.swift
++++ b/Style/TMBStyleManager.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import UIKit
+ import MapboxMaps
+ // swiftlint:disable type_body_length
+@@ -305,7 +310,7 @@
+             MapboxCoreMaps.TransitionOptions(origin.styleTransition)
+         }
+         set {
+-            origin.styleTransition = TransitionOptions(newValue)
++            origin.styleTransition = MapboxMaps.TransitionOptions(newValue)
+         }
+     }
+ 
+@@ -356,9 +361,9 @@
+     ///
+     ///  - Returns:
+     ///   - The style import configuration or a string describing an error if the operation was not successful.
+-    @objc public func getStyleImportConfigProperties(for  importId: String, completion: (([String: StylePropertyValue]?, Error?)->Void)?) {
+-        do {
+-            let result = try origin.getStyleImportConfigProperties(for: importId)
++    @objc public func getStyleImportConfigProperties(for  importId: String, completion: (([String: TMBStylePropertyValue]?, Error?)->Void)?) {
++        do {
++            let result = try origin.getStyleImportConfigProperties(for: importId).mapValues(TMBStylePropertyValue.init)
+             completion?(result, nil)
+         } catch {
+             completion?(nil, error)
+@@ -373,9 +378,9 @@
+     ///
+     ///  - Returns:
+     ///   - The style import configuration or a string describing an error if the operation was not successful.
+-    @objc public func getStyleImportConfigProperty(for  importId: String, config : String, completion: ((StylePropertyValue?, Error?)->Void)?) {
+-        do {
+-            let result = try origin.getStyleImportConfigProperty(for: importId, config: config)
++    @objc public func getStyleImportConfigProperty(for  importId: String, config : String, completion: ((TMBStylePropertyValue?, Error?)->Void)?) {
++        do {
++            let result = TMBStylePropertyValue(try origin.getStyleImportConfigProperty(for: importId, config: config))
+             completion?(result, nil)
+         } catch {
+             completion?(nil, error)
+@@ -574,8 +579,8 @@
+     ///
+     /// - Returns:
+     ///     The value of the property in the layer with layerId.
+-    @objc public func layerProperty(for  layerId: String, property : String) -> StylePropertyValue {
+-        origin.layerProperty(for: layerId, property: property)
++    @objc public func layerProperty(for  layerId: String, property : String) -> TMBStylePropertyValue {
++        TMBStylePropertyValue(origin.layerProperty(for: layerId, property: property))
+     }
+ 
+     /// Sets a JSON value to a style layer property.
+@@ -604,8 +609,8 @@
+     ///
+     /// - Returns:
+     ///     The default value of the property for the layers with type layerType.
+-    @objc public func layerPropertyDefaultValue(for  layerType: TMBLayerType, property : String) -> StylePropertyValue {
+-        StyleManager.layerPropertyDefaultValue(for: (layerType).unwrap(), property: property)
++    @objc public func layerPropertyDefaultValue(for  layerType: TMBLayerType, property : String) -> TMBStylePropertyValue {
++        TMBStylePropertyValue(StyleManager.layerPropertyDefaultValue(for: (layerType).unwrap(), property: property))
+     }
+ 
+     /// Gets the properties for a style layer.
+@@ -710,8 +715,8 @@
+     ///   - property: Style source property name.
+     ///
+     /// - Returns: The value of the property in the source with sourceId.
+-    @objc public func sourceProperty(for  sourceId: String, property : String) -> StylePropertyValue {
+-        origin.sourceProperty(for: sourceId, property: property)
++    @objc public func sourceProperty(for  sourceId: String, property : String) -> TMBStylePropertyValue {
++        TMBStylePropertyValue(origin.sourceProperty(for: sourceId, property: property))
+     }
+ 
+     /// Sets a value to a style source property.
+@@ -781,8 +786,8 @@
+     ///
+     /// - Returns:
+     ///     The default value for the named property for the sources with type sourceType.
+-    @objc public func sourcePropertyDefaultValue(for  sourceType: String, property : String) -> StylePropertyValue {
+-        StyleManager.sourcePropertyDefaultValue(for: sourceType, property: property)
++    @objc public func sourcePropertyDefaultValue(for  sourceType: String, property : String) -> TMBStylePropertyValue {
++        TMBStylePropertyValue(StyleManager.sourcePropertyDefaultValue(for: sourceType, property: property))
+     }
+ 
+     // MARK: - Image source
+@@ -1040,8 +1045,8 @@
+     /// - Parameter property: Style terrain property name.
+     ///
+     /// - Returns: Style terrain property value.
+-    @objc public func terrainProperty(_  property: String) -> StylePropertyValue {
+-        origin.terrainProperty(property)
++    @objc public func terrainProperty(_  property: String) -> TMBStylePropertyValue {
++        TMBStylePropertyValue(origin.terrainProperty(property))
+     }
+ 
+     // MARK: - Atmosphere
+@@ -1109,8 +1114,8 @@
+     /// - Parameter property: Style atmosphere property name.
+     ///
+     /// - Returns: Style atmosphere property value.
+-    @objc public func atmosphereProperty(_  property: String) -> StylePropertyValue {
+-        origin.atmosphereProperty(property)
++    @objc public func atmosphereProperty(_  property: String) -> TMBStylePropertyValue {
++        TMBStylePropertyValue(origin.atmosphereProperty(property))
+     }
+ 
+     // MARK: - Custom geometry
+--- a/Style/TMBStyleProjection.swift
++++ b/Style/TMBStyleProjection.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ /// Describes the projection used to render the map.
+--- /dev/null
++++ b/Style/TMBStylePropertyValue.swift
+@@ -0,0 +1,21 @@
++import Foundation
++import MapboxMaps
++
++@objc public enum TMBStylePropertyValueKind: Int {
++    case undefined = 0
++    case constant = 1
++    case expression = 2
++    case transition = 3
++}
++
++@objc public final class TMBStylePropertyValue: NSObject {
++    public let origin: StylePropertyValue
++    @objc public var value: Any? { origin.value }
++    @objc public var kind: TMBStylePropertyValueKind {
++        TMBStylePropertyValueKind(rawValue: Int(origin.kind.rawValue)) ?? .undefined
++    }
++    public init(_ origin: StylePropertyValue) {
++        self.origin = origin
++        super.init()
++    }
++}
+--- a/Style/TMBStyleURI.swift
++++ b/Style/TMBStyleURI.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import MapboxMaps
+ 
+--- a/Style/TMBTerrain.swift
++++ b/Style/TMBTerrain.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ // This file is generated.
+ import Foundation
+ import MapboxMaps
+--- a/Style/Types/TMBExpression.swift
++++ b/Style/Types/TMBExpression.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc open class TMBExpression: NSObject {
+@@ -42,6 +48,8 @@
+                 return Expression.Argument.numberArray(value.map { $0.doubleValue })
+             case let value as [String]:
+                 return Expression.Argument.stringArray(value)
++            case let values as [String: Any]:
++                return .dictionary(values.mapValues { getSwiftArguments([$0])[0] })
+             case let options as TMBExpressionOptions:
+                 switch(options.options) {
+                 case let value as TMBFormatOptions:
+@@ -81,14 +89,20 @@
+                 return value
+             case .stringArray(let value):
+                 return value
++            case .dictionary(let values):
++                return values.mapValues { getObjcArguments([$0])[0] }
+             case .option(let options):
+                 switch(options) {
++                case .image(let value):
++                    return value.options.mapValues { $0.styleColor() }
+                 case .format(let value):
+                     return TMBFormatOptions(value)
+                 case .numberFormat(let value):
+                     return TMBNumberFormatOptions(value)
+                 case .collator(let value):
+                     return TMBCollatorOptions(value)
++                @unknown default:
++                    preconditionFailure("Unsupported expression option")
+                 }
+             case .geoJSONObject(let geojson):
+                 switch(geojson) {
+@@ -103,6 +117,8 @@
+                 return $0
+             case .expression(let value):
+                 return TMBExpression(value)
++            @unknown default:
++                preconditionFailure("Unsupported expression argument")
+             }
+         })
+     }
+--- a/Style/Types/TMBExpressionOptions.swift
++++ b/Style/Types/TMBExpressionOptions.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc open class TMBExpressionOptions: NSObject {
+--- a/Style/Types/TMBGeoJSONSourceData.swift
++++ b/Style/Types/TMBGeoJSONSourceData.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ /// Captures potential values of the `data` property of a GeoJSONSource
+--- a/Style/Types/TMBPromoteId.swift
++++ b/Style/Types/TMBPromoteId.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc public enum TMBPromoteIdType: Int{
+--- a/Style/Types/TMBResolvedImage.swift
++++ b/Style/Types/TMBResolvedImage.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc
+--- a/Style/Types/TMBTileCacheBudgetSize.swift
++++ b/Style/Types/TMBTileCacheBudgetSize.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBTileCacheBudgetSize.swift
+ //  MapboxMapObjC
+--- a/Style/Types/TMBValue.swift
++++ b/Style/Types/TMBValue.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ 
+ @objc
+--- a/TMBError.swift
++++ b/TMBError.swift
+@@ -1,3 +1,9 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import MapboxMaps
+ class TMBError : Error {
+     public let message: String
+--- a/TMBLocationManagerExtensions.swift
++++ b/TMBLocationManagerExtensions.swift
+@@ -1,3 +1,8 @@
++import Foundation
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
+ import MapboxMaps
+ import Turf
+ 
+--- a/UIColorExtensions.swift
++++ b/UIColorExtensions.swift
+@@ -1,3 +1,7 @@
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ import Foundation
+ import UIKit
+ 
+--- a/Viewport/States/FollowPuck/TMBFollowPuckViewportState.swift
++++ b/Viewport/States/FollowPuck/TMBFollowPuckViewportState.swift
+@@ -1,3 +1,7 @@
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBFollowPuckViewportState.swift
+ //  MapboxMapObjC
+--- a/Viewport/States/FollowPuck/TMBFollowPuckViewportStateBearing.swift
++++ b/Viewport/States/FollowPuck/TMBFollowPuckViewportStateBearing.swift
+@@ -1,3 +1,7 @@
++import UIKit
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBFollowPuckViewportStateBearing.swift
+ //  MapboxMapObjC
+--- a/Viewport/States/FollowPuck/TMBFollowPuckViewportStateOptions.swift
++++ b/Viewport/States/FollowPuck/TMBFollowPuckViewportStateOptions.swift
+@@ -1,3 +1,7 @@
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBFollowPuckViewportStateOptions.swift
+ //  MapboxMapObjC
+--- a/Viewport/States/Overview/TMBOverviewViewportState.swift
++++ b/Viewport/States/Overview/TMBOverviewViewportState.swift
+@@ -1,3 +1,6 @@
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
+ //
+ //  TMBOverviewViewportState.swift
+ //  MapboxMapObjC
+--- a/Viewport/States/Overview/TMBOverviewViewportStateOptions.swift
++++ b/Viewport/States/Overview/TMBOverviewViewportStateOptions.swift
+@@ -1,3 +1,4 @@
++
+ //
+ //  TMBOverviewViewportStateOptions.swift
+ //  MapboxMapObjC
+--- a/Viewport/TMBViewportManager.swift
++++ b/Viewport/TMBViewportManager.swift
+@@ -1,3 +1,7 @@
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBViewportManager.swift
+ //  MapboxMapObjC
+--- a/Viewport/TMBViewportOptions.swift
++++ b/Viewport/TMBViewportOptions.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBViewportOptions.swift
+ //  MapboxMapObjC
+--- a/Viewport/TMBViewportState.swift
++++ b/Viewport/TMBViewportState.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBViewportState.swift
+ //  MapboxMapObjC
+--- a/Viewport/TMBViewportStatus.swift
++++ b/Viewport/TMBViewportStatus.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBViewportStatus.swift
+ //  MapboxMapObjC
+--- a/Viewport/TMBViewportStatusObserver.swift
++++ b/Viewport/TMBViewportStatusObserver.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBViewportStatusObserver.swift
+ //  MapboxMapObjC
+--- a/Viewport/TMBViewportTransition.swift
++++ b/Viewport/TMBViewportTransition.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBViewportTransition.swift
+ //  MapboxMapObjC
+--- a/Viewport/Transitions/Default/TMBDefaultViewportTransition.swift
++++ b/Viewport/Transitions/Default/TMBDefaultViewportTransition.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBDefaultViewportTransition.swift
+ //  MapboxMapObjC
+--- a/Viewport/Transitions/Default/TMBDefaultViewportTransitionOptions.swift
++++ b/Viewport/Transitions/Default/TMBDefaultViewportTransitionOptions.swift
+@@ -1,3 +1,8 @@
++import UIKit
++import CoreLocation
++import MapboxCommon
++import MapboxCoreMaps
++import Turf
+ //
+ //  TMBDefaultViewportTransitionOptions.swift
+ //  MapboxMapObjC

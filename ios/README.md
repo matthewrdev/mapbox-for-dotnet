@@ -1,7 +1,7 @@
 # Mapbox .NET iOS Bindings
 
 .NET iOS bindings for the native Mapbox iOS SDK.[^tuyen] These packages target
-`net10.0-ios` and iOS 15 or later.
+`net11.0-ios` and iOS 15 or later.
 
 ## Install
 
@@ -9,8 +9,8 @@ For an app that renders Mapbox maps, install the Maps package and the Objective-
 bridge package:
 
 ```bash
-dotnet add package Bindings.Mapbox.iOS --version 11.23.0.2
-dotnet add package Bindings.Mapbox.iOS.MapsObjC --version 11.23.0.2
+dotnet add package Bindings.Mapbox.iOS --version 11.35.2.1
+dotnet add package Bindings.Mapbox.iOS.MapsObjC --version 11.35.2.1
 ```
 
 `Bindings.Mapbox.iOS` brings in the Common, CoreMaps, and Turf binding packages.
@@ -68,6 +68,20 @@ var mapView = MapViewFactory.CreateWithFrame(View.Bounds, options);
 mapView.AutoresizingMask = UIViewAutoresizing.FlexibleWidth | UIViewAutoresizing.FlexibleHeight;
 View.AddSubview(mapView);
 ```
+
+## Building the Objective-C Bridge
+
+The packaged bridge is rebuilt against the same Mapbox version as the bindings.
+With Python 3.12 or later, Xcode 27.2 selected through `DEVELOPER_DIR`, and
+`MAPBOX_DOWNLOADS_TOKEN` set, run:
+
+```bash
+python3 ios/bridge/build.py
+```
+
+The build downloads the pinned upstream source, applies the compatibility patch,
+and creates the device and simulator archive in `ios/artifacts`. Use
+`--sdk-archive` and `--source-archive` to reuse existing downloads.
 
 ## Links
 

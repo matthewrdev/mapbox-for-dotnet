@@ -8,3 +8,6 @@ sharpie/build
 sharpie/Pods
 ._*
 *.nupkg
+
+generated/
+bridge/build/

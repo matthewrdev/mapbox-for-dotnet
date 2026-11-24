@@ -408,13 +408,11 @@ namespace MapboxCoreMaps
 	[DisableDefaultCtor]
 	interface MBMMapOptions
 	{
-		// -(instancetype _Nonnull)initWithContextMode:(NSNumber * _Nullable)contextMode constrainMode:(NSNumber * _Nullable)constrainMode viewportMode:(NSNumber * _Nullable)viewportMode orientation:(NSNumber * _Nullable)orientation crossSourceCollisions:(NSNumber * _Nullable)crossSourceCollisions size:(MBMSize * _Nullable)size glyphsRasterizationOptions:(MBMGlyphsRasterizationOptions * _Nullable)glyphsRasterizationOptions __attribute__((swift_private));
-		[Export ("initWithContextMode:constrainMode:viewportMode:orientation:crossSourceCollisions:size:glyphsRasterizationOptions:")]
-		NativeHandle Constructor ([NullAllowed] NSNumber contextMode, [NullAllowed] NSNumber constrainMode, [NullAllowed] NSNumber viewportMode, [NullAllowed] NSNumber orientation, [NullAllowed] NSNumber crossSourceCollisions, [NullAllowed] MBMSize size, [NullAllowed] MBMGlyphsRasterizationOptions glyphsRasterizationOptions);
+		[Export ("initWithContextMode:constrainMode:viewportMode:orientation:crossSourceCollisions:size:glyphsRasterizationOptions:emissiveColorPrecision:")]
+		NativeHandle Constructor ([NullAllowed] NSNumber contextMode, [NullAllowed] NSNumber constrainMode, [NullAllowed] NSNumber viewportMode, [NullAllowed] NSNumber orientation, [NullAllowed] NSNumber crossSourceCollisions, [NullAllowed] MBMSize size, [NullAllowed] MBMGlyphsRasterizationOptions glyphsRasterizationOptions, [NullAllowed] NSNumber emissiveColorPrecision);
 
-		// -(instancetype _Nonnull)initWithContextMode:(NSNumber * _Nullable)contextMode constrainMode:(NSNumber * _Nullable)constrainMode viewportMode:(NSNumber * _Nullable)viewportMode orientation:(NSNumber * _Nullable)orientation crossSourceCollisions:(NSNumber * _Nullable)crossSourceCollisions size:(MBMSize * _Nullable)size pixelRatio:(float)pixelRatio glyphsRasterizationOptions:(MBMGlyphsRasterizationOptions * _Nullable)glyphsRasterizationOptions __attribute__((swift_private));
-		[Export ("initWithContextMode:constrainMode:viewportMode:orientation:crossSourceCollisions:size:pixelRatio:glyphsRasterizationOptions:")]
-		NativeHandle Constructor ([NullAllowed] NSNumber contextMode, [NullAllowed] NSNumber constrainMode, [NullAllowed] NSNumber viewportMode, [NullAllowed] NSNumber orientation, [NullAllowed] NSNumber crossSourceCollisions, [NullAllowed] MBMSize size, float pixelRatio, [NullAllowed] MBMGlyphsRasterizationOptions glyphsRasterizationOptions);
+		[Export ("initWithContextMode:constrainMode:viewportMode:orientation:crossSourceCollisions:size:pixelRatio:glyphsRasterizationOptions:scaleFactor:emissiveColorPrecision:")]
+		NativeHandle Constructor ([NullAllowed] NSNumber contextMode, [NullAllowed] NSNumber constrainMode, [NullAllowed] NSNumber viewportMode, [NullAllowed] NSNumber orientation, [NullAllowed] NSNumber crossSourceCollisions, [NullAllowed] MBMSize size, float pixelRatio, [NullAllowed] MBMGlyphsRasterizationOptions glyphsRasterizationOptions, float scaleFactor, [NullAllowed] NSNumber emissiveColorPrecision);
 
 		// @property (readonly, nonatomic) NS_REFINED_FOR_SWIFT NSNumber * contextMode __attribute__((swift_private));
 		[Export ("contextMode")]
@@ -447,6 +445,12 @@ namespace MapboxCoreMaps
 		// @property (readonly, nonatomic) MBMGlyphsRasterizationOptions * _Nullable glyphsRasterizationOptions;
 		[NullAllowed, Export ("glyphsRasterizationOptions")]
 		MBMGlyphsRasterizationOptions GlyphsRasterizationOptions { get; }
+
+		[Export ("scaleFactor")]
+		float ScaleFactor { get; }
+
+		[NullAllowed, Export ("emissiveColorPrecision")]
+		NSNumber EmissiveColorPrecision { get; }
 	}
 
 	// @interface MBMCoordinateBoundsZoom : NSObject
@@ -1867,36 +1871,50 @@ namespace MapboxCoreMaps
 		ushort TileSize { get; }
 	}
 
-	// @interface MBMStylePropertyValue : NSObject
-	[BaseType (typeof(NSObject))]
-	[DisableDefaultCtor]
-	interface MBMStylePropertyValue
-	{
-		// -(instancetype _Nonnull)initWithValue:(id _Nonnull)value kind:(MBMStylePropertyValueKind)kind;
-		[Export ("initWithValue:kind:")]
-		NativeHandle Constructor (NSObject value, MBMStylePropertyValueKind kind);
+    [BaseType(typeof(NSObject))]
+    [DisableDefaultCtor]
+    interface MBMDepthRange
+    {
+        [Export("initWithMin:max:")]
+        NativeHandle Constructor(float min, float max);
 
-		// @property (readonly, copy, nonatomic) id _Nonnull value;
-		[Export ("value", ArgumentSemantic.Copy)]
-		NSObject Value { get; }
+        [Export("min")]
+        float Min { get; }
 
-		// @property (readonly, nonatomic) MBMStylePropertyValueKind kind;
-		[Export ("kind")]
-		MBMStylePropertyValueKind Kind { get; }
-	}
+        [Export("max")]
+        float Max { get; }
+    }
+
+    partial interface IMBMCustomLayerMapProjection { }
+
+    [Protocol, Model]
+    [BaseType(typeof(NSObject))]
+    interface MBMCustomLayerMapProjection
+    {
+        [Abstract, Export("convertMercatorModelMatrixForMatrix:ignoreDistortion:")]
+        [return: NullAllowed]
+        NSNumber[] ConvertMercatorModelMatrix(NSNumber[] matrix, bool ignoreDistortion);
+
+        [Abstract, Export("getModelMatrix")]
+        NSNumber[] GetModelMatrix();
+
+        [Abstract, Export("getTransitionPhase")]
+        float GetTransitionPhase();
+
+        [Abstract, Export("getTransitionMatrix")]
+        NSNumber[] GetTransitionMatrix();
+    }
 
 	// @interface MBMCustomLayerRenderParameters : NSObject
 	[BaseType (typeof(NSObject))]
 	[DisableDefaultCtor]
 	interface MBMCustomLayerRenderParameters
 	{
-		// -(instancetype _Nonnull)initWithWidth:(double)width height:(double)height latitude:(double)latitude longitude:(double)longitude zoom:(double)zoom bearing:(double)bearing pitch:(double)pitch fieldOfView:(double)fieldOfView projectionMatrix:(NSArray<NSNumber *> * _Nonnull)projectionMatrix elevationData:(id<MBMElevationData> _Nullable)elevationData renderToTilesIDs:(NSArray<MBMCanonicalTileID *> * _Nullable)renderToTilesIDs __attribute__((deprecated("This constructor is internal and to be used from within Mapbox SDK only.")));
-		[Export ("initWithWidth:height:latitude:longitude:zoom:bearing:pitch:fieldOfView:projectionMatrix:elevationData:renderToTilesIDs:")]
-		NativeHandle Constructor (double width, double height, double latitude, double longitude, double zoom, double bearing, double pitch, double fieldOfView, NSNumber[] projectionMatrix, [NullAllowed] MBMElevationData elevationData, [NullAllowed] MBMCanonicalTileID[] renderToTilesIDs);
+		[Export ("initWithWidth:height:latitude:longitude:zoom:bearing:pitch:fieldOfView:projectionMatrix:depthRange:elevationData:renderToTilesIDs:projection:")]
+		NativeHandle Constructor (double width, double height, double latitude, double longitude, double zoom, double bearing, double pitch, double fieldOfView, NSNumber[] projectionMatrix, MBMDepthRange depthRange, [NullAllowed] IMBMElevationData elevationData, [NullAllowed] MBMCanonicalTileID[] renderToTilesIDs, IMBMCustomLayerMapProjection projection);
 
-		// -(instancetype _Nonnull)initWithWidth:(double)width height:(double)height latitude:(double)latitude longitude:(double)longitude zoom:(double)zoom bearing:(double)bearing pitch:(double)pitch fieldOfView:(double)fieldOfView projectionMatrix:(NSArray<NSNumber *> * _Nonnull)projectionMatrix elevationData:(id<MBMElevationData> _Nullable)elevationData __attribute__((deprecated("This constructor is deprecated and will be removed.")));
-		[Export ("initWithWidth:height:latitude:longitude:zoom:bearing:pitch:fieldOfView:projectionMatrix:elevationData:")]
-		NativeHandle Constructor (double width, double height, double latitude, double longitude, double zoom, double bearing, double pitch, double fieldOfView, NSNumber[] projectionMatrix, [NullAllowed] MBMElevationData elevationData);
+		[Export ("initWithWidth:height:latitude:longitude:zoom:bearing:pitch:fieldOfView:projectionMatrix:depthRange:elevationData:projection:")]
+		NativeHandle Constructor (double width, double height, double latitude, double longitude, double zoom, double bearing, double pitch, double fieldOfView, NSNumber[] projectionMatrix, MBMDepthRange depthRange, [NullAllowed] IMBMElevationData elevationData, IMBMCustomLayerMapProjection projection);
 
 		// @property (readonly, nonatomic) double width;
 		[Export ("width")]
@@ -1933,6 +1951,12 @@ namespace MapboxCoreMaps
 		// @property (readonly, copy, nonatomic) NSArray<NSNumber *> * _Nonnull projectionMatrix;
 		[Export ("projectionMatrix", ArgumentSemantic.Copy)]
 		NSNumber[] ProjectionMatrix { get; }
+
+		[Export ("depthRange")]
+		MBMDepthRange DepthRange { get; }
+
+		[Export ("projection")]
+		IMBMCustomLayerMapProjection Projection { get; }
 
 		// @property (readonly, nonatomic) id<MBMElevationData> _Nullable elevationData;
 		[NullAllowed, Export ("elevationData")]

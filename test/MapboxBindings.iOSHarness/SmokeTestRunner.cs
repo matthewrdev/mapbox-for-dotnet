@@ -143,6 +143,17 @@ internal static class SmokeTestRunner
                 : Fail("Camera options", "Camera options were created with an invalid zoom.");
         });
 
+        AddCheck(results, "Native map options constructors", () =>
+        {
+            using var defaults = new MBMMapOptions(null, null, null, null, null, null, null);
+            using var options = new MBMMapOptions(null, null, null, null, null, null, 2, null);
+            using var depth = new MBMDepthRange(0, 1);
+            return defaults.Handle != IntPtr.Zero && options.PixelRatio == 2 && options.ScaleFactor == 1
+                && depth.Min == 0 && depth.Max == 1
+                ? Pass("Native map options constructors", "Updated native selectors and default scale factor work.")
+                : Fail("Native map options constructors", "Native options returned unexpected values.");
+        });
+
         AddCheck(results, "Map init options", () =>
         {
             using var cameraOptions = CreateDefaultCameraOptions();

@@ -30,6 +30,7 @@ public sealed class MapboxMapViewHandler : ViewHandler<MapboxMapView, PlatformVi
         MapboxOptions.AccessToken = MapboxMapView.ResolveAccessToken();
         return new PlatformView(Context, new MapInitOptions(Context));
 #elif IOS
+        MapboxCommon.MBXMapboxOptions.SetAccessTokenForToken(MapboxMapView.ResolveAccessToken());
         var centerLocation = new CLLocationCoordinate2D(40.7128, -74.0060);
         var cameraOptions = new TMBCameraOptions(
             centerLocation,

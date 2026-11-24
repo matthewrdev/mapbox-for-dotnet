@@ -40,17 +40,20 @@ validate, and integrate from.
 
 ## Current Binding Pins
 
-- Android graph root: `com.mapbox.maps:android-ndk27:11.23.0`;
-  root NuGet package version `11.23.0.2`.
+- Android graph root: `com.mapbox.maps:android-ndk27:11.35.2`;
+  root NuGet package version `11.35.2.1`.
 - iOS packages: `Bindings.Mapbox.iOS`,
   `Bindings.Mapbox.iOS.CoreMaps`, and `Bindings.Mapbox.iOS.MapsObjC`
-  `11.23.0.2`; `Bindings.Mapbox.iOS.Common` `24.23.0.2`; and
-  `Bindings.Mapbox.iOS.Turf` `4.0.0.2`.
+  `11.35.2.1`; `Bindings.Mapbox.iOS.Common` `24.35.2.1`; and
+  `Bindings.Mapbox.iOS.Turf` `4.1.0.1`.
 
 NuGet package versions use the native Mapbox SDK version plus a final package
 revision component for binding-only maintenance updates.
 
 ## Validation
+
+Build with .NET SDK `11.0.100` and the mobile workloads pinned in `global.json`.
+iOS builds require Xcode `27.2` or later.
 
 Run:
 

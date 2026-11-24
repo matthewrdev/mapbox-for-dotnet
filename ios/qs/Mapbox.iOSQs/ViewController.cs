@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using CoreLocation;
 using Foundation;
 using MapboxMaps;
 using MapboxMapsObjC;
 using UIKit;
+using ObjCRuntime;
 
 namespace Mapbox.iOSQs
 {

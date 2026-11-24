@@ -1,4 +1,5 @@
-﻿using Foundation;
+using System.Diagnostics.CodeAnalysis;
+using Foundation;
 using UIKit;
 using Mapbox;
 using CoreGraphics;
@@ -7,6 +8,7 @@ namespace Mapbox.iOSQs
 {
 	// The UIApplicationDelegate for the application. This class is responsible for launching the
 	// User Interface of the application, as well as listening (and optionally responding) to application events from iOS.
+	[SuppressMessage("Naming", "CA1711:Identifiers should not have incorrect suffix", Justification = "UIKit uses Delegate for lifecycle classes.")]
 	[Register("AppDelegate")]
 	public class AppDelegate : UIApplicationDelegate
 	{

@@ -2,7 +2,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Condition="EXISTS('Mapbox.iOSQs.props')" Project="Mapbox.iOSQs.props" />
   <PropertyGroup>
-    <TargetFramework>net10.0-ios</TargetFramework>
+    <TargetFramework>net11.0-ios</TargetFramework>
     <OutputType>Exe</OutputType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>true</ImplicitUsings>
@@ -24,8 +24,8 @@
     <CreatePackage>false</CreatePackage>
   </PropertyGroup>
   <ItemGroup>
-		<PackageReference Include="Bindings.Mapbox.iOS.MapsObjC" Version="11.23.0.2" />
-		<PackageReference Include="Bindings.Mapbox.iOS" Version="11.23.0.2" />
+		<PackageReference Include="Bindings.Mapbox.iOS.MapsObjC" Version="11.35.2.1" />
+		<PackageReference Include="Bindings.Mapbox.iOS" Version="11.35.2.1" />
   </ItemGroup>
   <Target Name="DisplayMessages" AfterTargets="_CoreCompileImageAssets;">
     <Message Text="MAPBOX_DOWNLOADS_TOKEN = $(MAPBOX_DOWNLOADS_TOKEN)" />

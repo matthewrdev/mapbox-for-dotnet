@@ -1,6 +1,6 @@
 # Mapbox .NET iOS Smoke Harness
 
-This is a `net10.0-ios` app that smokes the packaged iOS Mapbox bindings from `ios/nugets`.
+This is a `net11.0-ios` app that smokes the packaged iOS Mapbox bindings from `ios/nugets`.
 
 It verifies:
 
@@ -34,25 +34,14 @@ export MAPBOX_TESTHARNESS_TOKEN="pk..."
 export MAPBOX_DOWNLOADS_TOKEN="sk..."
 
 dotnet build test/MapboxBindings.iOSHarness/MapboxBindings.iOSHarness.csproj \
-  -f net10.0-ios \
+  -f net11.0-ios \
   -p:RuntimeIdentifier=iossimulator-arm64 \
   -p:MapboxAccessToken="$MAPBOX_TESTHARNESS_TOKEN"
 ```
 
 `MAPBOX_DOWNLOADS_TOKEN` is used by the native Mapbox package download targets. `MAPBOX_TESTHARNESS_TOKEN` is the same token variable used by the Android test harness; the iOS harness turns it into `MBXAccessToken` in the generated app manifest and embeds it into local harness assembly metadata for simulator smoke testing. Do not distribute a harness build that contains a real token.
 
-For simulator smoke runs, use a separate configuration so stale Debug app bundles do not mask runtime-pack changes:
-
-```sh
-dotnet build test/MapboxBindings.iOSHarness/MapboxBindings.iOSHarness.csproj \
-  -c SmokeTest \
-  -f net10.0-ios \
-  -p:RuntimeIdentifier=iossimulator-arm64 \
-  -p:UseInterpreter=true \
-  -p:MtouchInterpreter=all \
-  -p:RunAOTCompilation=false \
-  -p:MapboxAccessToken="$MAPBOX_TESTHARNESS_TOKEN"
-```
+Build both `Debug` and `Release` when validating SDK changes. The repository validation script accepts the configuration as its first argument.
 
 ## Run
 
@@ -60,7 +49,7 @@ Run from an iOS simulator target after building packages:
 
 ```sh
 dotnet build test/MapboxBindings.iOSHarness/MapboxBindings.iOSHarness.csproj \
-  -f net10.0-ios \
+  -f net11.0-ios \
   -t:Run \
   -p:RuntimeIdentifier=iossimulator-arm64 \
   -p:MapboxAccessToken="$MAPBOX_TESTHARNESS_TOKEN"

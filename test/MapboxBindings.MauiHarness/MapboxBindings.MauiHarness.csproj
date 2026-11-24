@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+		<TargetFrameworks>net11.0-android;net11.0-ios</TargetFrameworks>
 
 		<OutputType>Exe</OutputType>
 		<RootNamespace>MapboxBindings.MauiHarness</RootNamespace>
@@ -9,7 +9,6 @@
 		<SingleProject>true</SingleProject>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<NoWarn>$(NoWarn);NU1603;NU1605;NU1608</NoWarn>
 		<RestoreAdditionalProjectSources>$(RestoreAdditionalProjectSources);../../android/nugets;../../ios/nugets</RestoreAdditionalProjectSources>
 
 		<!-- Display name -->
@@ -22,7 +21,8 @@
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 
-		<MapboxAccessToken Condition="'$(MapboxAccessToken)' == ''">YOUR_MAPBOX_ACCESS_TOKEN</MapboxAccessToken>
+		<MapboxAccessToken Condition="'$(MapboxAccessToken)' == ''">$(MAPBOX_TESTHARNESS_TOKEN)</MapboxAccessToken>
+		<MapboxAccessToken Condition="'$(MapboxAccessToken)' == ''">$(MAPBOX_ACCESS_TOKEN)</MapboxAccessToken>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
@@ -38,7 +38,7 @@
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
-		
+
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />
 
@@ -46,9 +46,16 @@
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 
+	<ItemGroup Condition="'$(MapboxAccessToken)' != ''">
+		<AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+			<_Parameter1>MapboxAccessToken</_Parameter1>
+			<_Parameter2>$(MapboxAccessToken)</_Parameter2>
+		</AssemblyAttribute>
+	</ItemGroup>
+
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
 	</ItemGroup>
 
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
@@ -66,12 +73,12 @@
 			}
 			]]></Repository>
 		</GradleRepository>
-		<PackageReference Include="Bindings.Mapbox.Maps.AndroidNdk27" Version="11.23.0.2" />
+		<PackageReference Include="Bindings.Mapbox.Maps.AndroidNdk27" Version="11.35.2.1" />
 	</ItemGroup>
 
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
-		<PackageReference Include="Bindings.Mapbox.iOS" Version="11.23.0.2" />
-		<PackageReference Include="Bindings.Mapbox.iOS.MapsObjC" Version="11.23.0.2" />
+		<PackageReference Include="Bindings.Mapbox.iOS" Version="11.35.2.1" />
+		<PackageReference Include="Bindings.Mapbox.iOS.MapsObjC" Version="11.35.2.1" />
 	</ItemGroup>
 
 </Project>

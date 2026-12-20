@@ -6,7 +6,7 @@
 		<_MapboxMapsObjCAssemblyName>MapboxMapsObjC.iOS, Version=$(_MapboxMapsObjCVersion), Culture=neutral, PublicKeyToken=null </_MapboxMapsObjCAssemblyName>
 		<_MapboxMapsObjCItemsFolder>MapboxMapsObjC-$(_MapboxMapsObjCVersion)$(_MapboxMapsObjCNugetSuffix)</_MapboxMapsObjCItemsFolder>
 		<_MapboxMapsObjCArchive>$(MSBuildThisFileDirectory)$(_MapboxMapsObjCItemsFolder).zip</_MapboxMapsObjCArchive>
-		<_MapboxMapsObjCSDKBaseFolder>$(BaseIntermediateOutputPath)mapbox\$(_MapboxMapsObjCItemsFolder)\</_MapboxMapsObjCSDKBaseFolder>
+		<_MapboxMapsObjCSDKBaseFolder>$(BaseIntermediateOutputPath)mapbox\$(_MapboxMapsObjCItemsFolder)-$([MSBuild]::StableStringHash('$(MSBuildThisFileDirectory)'))\</_MapboxMapsObjCSDKBaseFolder>
 	</PropertyGroup>
 
 	<Target Name="_ExtractMapboxMapsObjCBridge"

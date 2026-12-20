@@ -18,6 +18,33 @@
  // This file is generated.
  import Foundation
  import os
+@@ -123,18 +128,14 @@
+         self.origin.annotations.append(impl.unwrap())
+     }
+     @objc public func updateAnnotations(_ annotations: [TMBAnnotation]) {
+-        let impls = annotations.filter {
+-            isCircle($0)
+-        }.map {
+-            $0 as! TMBCircleAnnotation
+-        }
+-        
+-        for item in impls {
+-            self.removeAnnotation(item)
+-        }
+-        
+-        self.addAnnotations(annotations)
+-        
++        let updates = annotations.compactMap { ($0 as? TMBCircleAnnotation)?.unwrap() }
++        guard !updates.isEmpty else { return }
++
++        // Keep unchanged annotations in order, followed by the updates in input order.
++        let ids = Set(updates.map { $0.id })
++        var merged = origin.annotations.filter { !ids.contains($0.id) }
++        merged.append(contentsOf: updates)
++        origin.annotations = merged
+     }
+     @objc public func updateAnnotation(_ annotation: TMBAnnotation) {
+         guard let impl = annotation as? TMBCircleAnnotation else {
 --- a/Annotations/Generated/TMBPointAnnotation.swift
 +++ b/Annotations/Generated/TMBPointAnnotation.swift
 @@ -1,3 +1,8 @@
@@ -50,6 +77,33 @@
  // This file is generated.
  import Foundation
  import MapboxMaps
+@@ -349,18 +353,14 @@
+         self.origin.annotations.append(impl.unwrap())
+     }
+     @objc public func updateAnnotations(_ annotations: [TMBAnnotation]) {
+-        let impls = annotations.filter {
+-            isPoint($0)
+-        }.map {
+-            $0 as! TMBPointAnnotation
+-        }
+-        
+-        for item in impls {
+-            self.removeAnnotation(item)
+-        }
+-        
+-        self.addAnnotations(annotations)
+-        
++        let updates = annotations.compactMap { ($0 as? TMBPointAnnotation)?.unwrap() }
++        guard !updates.isEmpty else { return }
++
++        // Keep unchanged annotations in order, followed by the updates in input order.
++        let ids = Set(updates.map { $0.id })
++        var merged = origin.annotations.filter { !ids.contains($0.id) }
++        merged.append(contentsOf: updates)
++        origin.annotations = merged
+     }
+     @objc public func updateAnnotation(_ annotation: TMBAnnotation) {
+         guard let impl = annotation as? TMBPointAnnotation else {
 --- a/Annotations/Generated/TMBPolygonAnnotation.swift
 +++ b/Annotations/Generated/TMBPolygonAnnotation.swift
 @@ -1,3 +1,6 @@
@@ -70,6 +124,33 @@
  // This file is generated.
  import Foundation
  import os
+@@ -111,18 +116,14 @@
+         self.origin.annotations.append(impl.unwrap())
+     }
+     @objc public func updateAnnotations(_ annotations: [TMBAnnotation]) {
+-        let impls = annotations.filter {
+-            isPolygon($0)
+-        }.map {
+-            $0 as! TMBPolygonAnnotation
+-        }
+-        
+-        for item in impls {
+-            self.removeAnnotation(item)
+-        }
+-        
+-        self.addAnnotations(annotations)
+-        
++        let updates = annotations.compactMap { ($0 as? TMBPolygonAnnotation)?.unwrap() }
++        guard !updates.isEmpty else { return }
++
++        // Keep unchanged annotations in order, followed by the updates in input order.
++        let ids = Set(updates.map { $0.id })
++        var merged = origin.annotations.filter { !ids.contains($0.id) }
++        merged.append(contentsOf: updates)
++        origin.annotations = merged
+     }
+     @objc public func updateAnnotation(_ annotation: TMBAnnotation) {
+         guard let impl = annotation as? TMBPolygonAnnotation else {
 --- a/Annotations/Generated/TMBPolylineAnnotation.swift
 +++ b/Annotations/Generated/TMBPolylineAnnotation.swift
 @@ -1,3 +1,7 @@
@@ -91,6 +172,33 @@
  // This file is generated.
  import Foundation
  import os
+@@ -161,18 +166,14 @@
+         self.origin.annotations.append(impl.unwrap())
+     }
+     @objc public func updateAnnotations(_ annotations: [TMBAnnotation]) {
+-        let impls = annotations.filter {
+-            isPolyline($0)
+-        }.map {
+-            $0 as! TMBPolylineAnnotation
+-        }
+-        
+-        for item in impls {
+-            self.removeAnnotation(item)
+-        }
+-        
+-        self.addAnnotations(annotations)
+-        
++        let updates = annotations.compactMap { ($0 as? TMBPolylineAnnotation)?.unwrap() }
++        guard !updates.isEmpty else { return }
++
++        // Keep unchanged annotations in order, followed by the updates in input order.
++        let ids = Set(updates.map { $0.id })
++        var merged = origin.annotations.filter { !ids.contains($0.id) }
++        merged.append(contentsOf: updates)
++        origin.annotations = merged
+     }
+     @objc public func updateAnnotation(_ annotation: TMBAnnotation) {
+         guard let impl = annotation as? TMBPolylineAnnotation else {
 --- a/Annotations/MapViewExtentions.ViewAnnotations.swift
 +++ b/Annotations/MapViewExtentions.ViewAnnotations.swift
 @@ -1 +1,7 @@

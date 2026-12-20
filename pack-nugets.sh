@@ -25,7 +25,7 @@ find "${android_packages_dir}" -maxdepth 1 -type f \( -name '*.nupkg' -o -name '
 find "${ios_packages_dir}" -maxdepth 1 -type f \( -name '*.nupkg' -o -name '*.snupkg' \) -delete
 
 echo "Packing Android bindings (${configuration})..."
-dotnet pack "${script_dir}/android/bindings.g.sln" \
+dotnet pack "${script_dir}/android/Mapbox.Android.csproj" \
   -c "${configuration}" \
   -p:PackageOutputPath="${android_packages_dir}" \
   --nologo

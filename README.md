@@ -14,9 +14,7 @@ The iOS binding work comes directly from:
 - [`tuyen-vuduc/mapbox-ios-binding`](https://github.com/tuyen-vuduc/mapbox-ios-binding)
 - [`tuyen-vuduc/mapbox-ios-objective-c`](https://github.com/tuyen-vuduc/mapbox-ios-objective-c)
 
-The Android binding-generation approach and supporting tooling are based on:
-
-- [`tuyen-vuduc/dotnet-binding-utils`](https://github.com/tuyen-vuduc/dotnet-binding-utils/tree/main)
+The Android bindings build on [`tuyen-vuduc/dotnet-binding-utils`](https://github.com/tuyen-vuduc/dotnet-binding-utils/tree/main).
 
 This repo would not exist in its current form without Tuyen's prior work on the
 binding strategy, the iOS bridge layer, and the practical path for shipping
@@ -34,14 +32,16 @@ validate, and integrate from.
 
 ## Layout
 
-- [android](./android): Android binding sources, shared build props, generated solution, and local NuGet output.
+- [android](./android) contains the Android binding project, Gradle restore and local NuGet output.
 - [ios](./ios): iOS binding sources, imported bridge code, and local NuGet output.
 - [test](./test): Native Android, native iOS, and MAUI harness apps used to validate integration.
 
 ## Current Binding Pins
 
-- Android graph root: `com.mapbox.maps:android-ndk27:11.35.2`;
-  root NuGet package version `11.35.2.1`.
+- Android uses `com.mapbox.maps:android-ndk27:11.35.2` in the single
+  `Bindings.Mapbox.Maps.AndroidNdk27` package, version `11.35.2.2`.
+  See the [Android migration instructions](./android/README.md#use-in-an-app)
+  if you used the separate component packages.
 - iOS packages: `Bindings.Mapbox.iOS`,
   `Bindings.Mapbox.iOS.CoreMaps`, and `Bindings.Mapbox.iOS.MapsObjC`
   `11.35.2.1`; `Bindings.Mapbox.iOS.Common` `24.35.2.1`; and

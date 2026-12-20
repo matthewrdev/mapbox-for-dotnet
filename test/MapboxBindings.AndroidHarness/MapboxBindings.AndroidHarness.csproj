@@ -1,6 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="..\..\android\src\Mapbox.Shared.props" Condition="Exists('..\..\android\src\Mapbox.Shared.props')" />
-
   <PropertyGroup>
     <TargetFramework>net11.0-android</TargetFramework>
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
@@ -15,7 +13,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Bindings.Mapbox.Maps.AndroidNdk27" Version="11.35.2.1" />
+    <PackageReference Include="Bindings.Mapbox.Maps.AndroidNdk27" Version="11.35.2.2" />
   </ItemGroup>
 
   <ItemGroup>

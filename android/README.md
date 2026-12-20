@@ -1,64 +1,54 @@
-# Android Mapbox Bindings
+# Mapbox Maps for .NET Android
 
-This folder owns the Android side of `mapbox-for-dotnet`: resolving the Mapbox
-Maven graph, generating .NET Android binding projects, and packing the Android
-NuGet set.
+`Bindings.Mapbox.Maps.AndroidNdk27` includes Mapbox Maps, Common, GeoJSON,
+style extensions and plugins in one .NET 11 Android assembly.
 
-## Primary Attribution
+## Use in an app
 
-This Android binding work is directly based on the binding-generation approach
-created by **Tuyen Vu Duc** in
-[`tuyen-vuduc/dotnet-binding-utils`](https://github.com/tuyen-vuduc/dotnet-binding-utils/tree/main).
-The underlying generation strategy and practical foundation came from Tuyen's
-work.
+Add the package to your Android application. For a multi-target MAUI app,
+keep this reference in the Android item group.
 
-## What Is Source-Owned
-
-- `src/android`
-  Artifact metadata plus the small set of hand-maintained binding overrides.
-- `src/libs`
-  The generator, dependency resolver, and host used to regenerate the active graph.
-- `src/BindingProject.Shared.props`
-  Shared MSBuild defaults for every generated binding project.
-- `src/Mapbox.Shared.props`
-  Shared Mapbox Gradle repository and namespace fixes.
-
-## What Is Generated
-
-- `bindings.g.sln`
-- `src/android/*/*/binding/*.csproj`
-- `src/android/*/*/binding/*.targets`
-- `src/android/*/*/binding/README.md`
-- `src/android/*/*/binding/LICENSE`
-
-Empty `Additions.cs` and empty `Metadata.xml` placeholders are no longer kept. If one exists now, it is expected to contain a real override.
-
-## Main Commands
-
-Run these commands from this `android` folder.
-
-Generate or regenerate the checked-in graph:
-
-```bash
-sh bind.sh --artifact com.mapbox.maps:android-ndk27:11.35.2
+```xml
+<PackageReference Include="Bindings.Mapbox.Maps.AndroidNdk27" Version="11.35.2.2" />
 ```
 
-Build the generated solution:
+**Upgrading from the split packages** Remove direct references to the old
+Mapbox component packages and rebuild any libraries that used them. Their
+types now live in the root assembly. Remove the old Mapbox
+`GradleRepository` block if it was only used for these bindings.
 
-```bash
-dotnet build bindings.g.sln -c Release -v minimal
+Set a secret Mapbox token with download access in `MAPBOX_DOWNLOADS_TOKEN`,
+`ORG_GRADLE_PROJECT_MAPBOX_DOWNLOADS_TOKEN`, or the `MAPBOX_DOWNLOADS_TOKEN`
+property in `~/.gradle/gradle.properties`. The first build downloads the
+native libraries using the bundled Gradle wrapper. Keep the secret out of
+your app and source control.
+
+Set your **public** Mapbox token before creating a map.
+
+```csharp
+Com.Mapbox.Common.MapboxOptions.AccessToken = "pk...";
 ```
 
-Pack the generated solution:
+## Build from source
+
+Use the SDK and workloads pinned in the repository's `global.json`, JDK 21
+and Android SDK platform 37.0. From the repository root, run
 
 ```bash
-dotnet pack bindings.g.sln -c Release -o ./nugets
+dotnet pack android/Mapbox.Android.csproj -c Release -o android/nugets
 ```
 
-## Docs
+The project and consuming applications share `Mapbox.Android.targets`.
+Gradle resolves the Maps SDK and its native dependencies into each build's
+intermediate directory. NuGet supplies the other Android dependencies.
 
-- [Architecture](docs/architecture.md)
-- [Runbook](docs/runbook.md)
-- [Overrides](docs/overrides.md)
+To upgrade the SDK, change `_MapboxSdkVersion` in `Mapbox.Android.targets`,
+set the package revision in `Mapbox.Android.csproj` and update both Android
+harness references. Keep binding metadata fixes in `Transforms/` and C#
+helpers in `Additions/`. Run `./test/validate.sh` to test the local packages.
 
-`guide.md` is now a compatibility pointer to the docs above.
+## Attribution
+
+The bindings build on [Tuyen Vu Duc's work](https://github.com/tuyen-vuduc/dotnet-binding-utils).
+The binding license is included in `LICENSE`. Native Mapbox components
+remain subject to Mapbox's terms.

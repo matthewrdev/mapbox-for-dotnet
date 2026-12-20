@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="Mapbox.Android.targets" />
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <IsBindingProject>true</IsBindingProject>
+    <_BuildMapboxBinding>true</_BuildMapboxBinding>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AndroidUseIntermediateDesignerFile>false</AndroidUseIntermediateDesignerFile>
+    <AndroidFragmentType>AndroidX.Fragment.App.Fragment</AndroidFragmentType>
+    <DefaultItemExcludes>$(DefaultItemExcludes);gradle/**;nugets/**</DefaultItemExcludes>
+    <NoWarn>$(NoWarn);CS0618;CS0109;CS0114;CS0628;CS0108;CS0809;CS8765;CS8600;BG8606;BG8403;BG8A04;BG8A00;NU5118;BG8102;BG8103;BG8400;XAOBS001;CS8604;CS8603;CS8767;CS8766;CS8764;BG8605;CS8632;CS8618;CS8769</NoWarn>
+    <WarningsAsErrors>$(WarningsAsErrors);BG8401;BG8604;BG8C00;BG8700;BG8800</WarningsAsErrors>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Bindings.Mapbox.Maps.AndroidNdk27</PackageId>
+    <AssemblyName>$(PackageId)</AssemblyName>
+    <RootNamespace>$(PackageId)</RootNamespace>
+    <PackageVersion>$(_MapboxSdkVersion).2</PackageVersion>
+    <!-- Preserve the root assembly identity from the split 11.35.2.1 packages. -->
+    <AssemblyVersion>$(_MapboxSdkVersion).32822</AssemblyVersion>
+    <FileVersion>$(PackageVersion)</FileVersion>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+    <Title>Mapbox Maps SDK for .NET Android</Title>
+    <Description>.NET Android bindings for Mapbox Maps SDK $(_MapboxSdkVersion), including its plugins and extensions.</Description>
+    <Authors>Matthew Robbins</Authors>
+    <Copyright>Binding package © Matthew Robbins. Original binding work and strategy © Tuyen Vu Duc. Native Mapbox SDK and Mapbox artifacts © Mapbox, Inc.</Copyright>
+    <PackageProjectUrl>https://github.com/matthewrdev/mapbox-for-dotnet</PackageProjectUrl>
+    <RepositoryUrl>$(PackageProjectUrl)</RepositoryUrl>
+    <PackageTags>android;mapbox;maps;maui</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>mapbox-dotnet.png</PackageIcon>
+    <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AndroidNamespaceReplacement Include="Kotlinx" Replacement="KotlinX" />
+    <AndroidNamespaceReplacement Include="Com.Mapbox.Maps.Plugin" Replacement="Com.Mapbox.Maps.Plugins" />
+    <AndroidNamespaceReplacement Include="Com.Mapbox.Maps.Plugins.Attribution" Replacement="Com.Mapbox.Maps.Plugins.Attributions" />
+    <AndroidNamespaceReplacement Include="Com.Mapbox.Maps.Annotation" Replacement="Com.Mapbox.Maps.Annotations" />
+    <AndroidNamespaceReplacement Include="Com.Mapbox.Maps.Plugins.Annotation" Replacement="Com.Mapbox.Maps.Plugins.Annotations" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GoogleGson" Version="2.13.1.1" />
+    <PackageReference Include="Square.OkHttp3" Version="4.10.0.1" />
+    <PackageReference Include="Square.OkIO" Version="3.5.0" />
+    <PackageReference Include="Xamarin.AndroidX.Annotation" Version="1.9.1.7" />
+    <PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.7.1.1" />
+    <PackageReference Include="Xamarin.AndroidX.Core" Version="1.16.0.3" />
+    <PackageReference Include="Xamarin.AndroidX.Core.Core.Ktx" Version="1.16.0.3" />
+    <PackageReference Include="Xamarin.AndroidX.Interpolator" Version="1.0.0.36" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.Runtime" Version="2.9.2.1" />
+    <PackageReference Include="Xamarin.AndroidX.Startup.StartupRuntime" Version="1.2.0.5" />
+    <PackageReference Include="Xamarin.Chromium.CroNet.Api" Version="119.6045.31.9" />
+    <PackageReference Include="Xamarin.GooglePlayServices.CroNet" Version="118.1.0.7" />
+    <PackageReference Include="Xamarin.Kotlin.StdLib.Common" Version="1.9.23.3" />
+    <PackageReference Include="Xamarin.Kotlin.StdLib.Jdk7" Version="1.9.23.3" />
+    <PackageReference Include="Xamarin.Kotlin.StdLib.Jdk8" Version="1.9.23.3" />
+    <PackageReference Include="Xamarin.KotlinX.Coroutines.Android" Version="1.10.2.1" />
+    <PackageReference Include="Xamarin.KotlinX.Coroutines.Core" Version="1.10.2.1" />
+    <PackageReference Include="Xamarin.KotlinX.Coroutines.Core.Jvm" Version="1.10.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="LICENSE;README.md;assets/mapbox-dotnet.png;gradle/Gradle-LICENSE.txt" Pack="true" PackagePath="" />
+    <None Include="Mapbox.Android.targets" Pack="true" PackagePath="buildTransitive/net11.0-android37.0/$(PackageId).targets" />
+    <None Include="@(_MapboxGradleFiles)" Pack="true" PackagePath="buildTransitive/net11.0-android37.0/gradle/" />
+  </ItemGroup>
+
+  <!-- Apps restore native artifacts from Maven. Never redistribute the SDK-generated AAR. -->
+  <Target Name="_ExcludeMapboxAar" AfterTargets="_CreateAar" BeforeTargets="_IncludeAarInNuGetPackage">
+    <Delete Files="$(_AarOutputPath)" />
+  </Target>
+</Project>

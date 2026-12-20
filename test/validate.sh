@@ -17,7 +17,7 @@ if [[ -z "${ORG_GRADLE_PROJECT_MAPBOX_DOWNLOADS_TOKEN:-}" ]] && ! grep -q '^[[:s
 fi
 
 echo "Packing Android bindings..."
-dotnet pack "${root_dir}/android/bindings.g.sln" -c "$configuration" -p:PackageOutputPath="${root_dir}/android/nugets"
+dotnet pack "${root_dir}/android/Mapbox.Android.csproj" -c "$configuration" -p:PackageOutputPath="${root_dir}/android/nugets"
 
 echo "Packing iOS bindings..."
 dotnet pack "${root_dir}/ios/mapbox-ios.sln" -c "$configuration" -p:PackageOutputPath="${root_dir}/ios/nugets"

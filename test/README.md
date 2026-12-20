@@ -44,7 +44,7 @@ native package downloads.
 ## Build Commands
 
 ```bash
-dotnet pack android/bindings.g.sln -c Debug -p:PackageOutputPath=/absolute/path/to/mapbox-for-dotnet/android/nugets
+dotnet pack android/Mapbox.Android.csproj -c Debug -o android/nugets
 dotnet pack ios/mapbox-ios.sln -c Debug -p:PackageOutputPath=/absolute/path/to/mapbox-for-dotnet/ios/nugets
 dotnet build test/MapboxBindings.AndroidHarness/MapboxBindings.AndroidHarness.csproj -f net11.0-android
 dotnet build test/MapboxBindings.iOSHarness/MapboxBindings.iOSHarness.csproj -f net11.0-ios -p:RuntimeIdentifier=iossimulator-arm64 -p:CodesignKey= -p:CodesignProvision=

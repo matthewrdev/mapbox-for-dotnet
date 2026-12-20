@@ -1,5 +1,0 @@
-{
-  "packageId": "Xamarin.KotlinX.Coroutines.Core",
-  "name": "kotlinx-coroutines-core",
-  "dependencyOnly": true
-}

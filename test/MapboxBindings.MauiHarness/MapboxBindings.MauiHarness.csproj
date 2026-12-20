@@ -59,21 +59,7 @@
 	</ItemGroup>
 
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
-		<GradleRepository Include="https://api.mapbox.com/downloads/v2/releases/maven">
-			<Repository><![CDATA[
-			maven {
-			    url = uri("https://api.mapbox.com/downloads/v2/releases/maven")
-			    credentials {
-			        username = "mapbox"
-			        password = providers.gradleProperty("MAPBOX_DOWNLOADS_TOKEN").orNull
-			    }
-			    authentication {
-			        create<BasicAuthentication>("basic")
-			    }
-			}
-			]]></Repository>
-		</GradleRepository>
-		<PackageReference Include="Bindings.Mapbox.Maps.AndroidNdk27" Version="11.35.2.1" />
+		<PackageReference Include="Bindings.Mapbox.Maps.AndroidNdk27" Version="11.35.2.2" />
 	</ItemGroup>
 
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">

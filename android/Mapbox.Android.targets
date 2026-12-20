@@ -1,0 +1,48 @@
+<Project>
+  <!-- Imported by the binding and by Android apps via NuGet buildTransitive. -->
+  <PropertyGroup>
+    <_MapboxSdkVersion>11.35.2</_MapboxSdkVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_MapboxGradleFiles Include="$(MSBuildThisFileDirectory)gradle/*.gradle;$(MSBuildThisFileDirectory)gradle/gradle-wrapper.*" />
+  </ItemGroup>
+
+  <!-- Gradle writes only to the project's intermediate directory and its own cache. -->
+  <Target Name="_RestoreMapboxAndroid"
+          Inputs="@(_MapboxGradleFiles);$(MSBuildThisFileFullPath)"
+          Outputs="$(IntermediateOutputPath)mapbox/$(_MapboxSdkVersion)/restore.stamp">
+    <PropertyGroup>
+      <_MapboxWorkDir>$(IntermediateOutputPath)mapbox/$(_MapboxSdkVersion)</_MapboxWorkDir>
+      <_MapboxJava>java</_MapboxJava>
+      <_MapboxJava Condition="'$(JavaSdkDirectory)' != ''">$(JavaSdkDirectory)/bin/java</_MapboxJava>
+    </PropertyGroup>
+    <Copy SourceFiles="@(_MapboxGradleFiles)" DestinationFolder="$(_MapboxWorkDir)" SkipUnchangedFiles="true" />
+    <Exec WorkingDirectory="$(_MapboxWorkDir)"
+          Command="&quot;$(_MapboxJava)&quot; -classpath gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain --quiet -PmapboxVersion=$(_MapboxSdkVersion) stageNative" />
+    <Touch Files="$(_MapboxWorkDir)/restore.stamp" AlwaysCreate="true" />
+  </Target>
+
+  <Target Name="_CleanMapboxAndroid" AfterTargets="Clean"
+          Condition="'$(_BuildMapboxBinding)' == 'true' or '$(AndroidApplication)' == 'true'">
+    <RemoveDir Directories="$(IntermediateOutputPath)mapbox" />
+  </Target>
+
+  <Target Name="_IncludeMapboxAndroid" BeforeTargets="_CategorizeAndroidLibraries"
+          Condition="'$(_BuildMapboxBinding)' == 'true' or '$(AndroidApplication)' == 'true'"
+          DependsOnTargets="_RestoreMapboxAndroid">
+    <PropertyGroup>
+      <_MapboxLibs>$(IntermediateOutputPath)mapbox/$(_MapboxSdkVersion)/libs</_MapboxLibs>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(_MapboxLibs)/android-ndk27-$(_MapboxSdkVersion).aar')"
+           Text="Missing Mapbox Android SDK. Clean the project and rebuild with a Mapbox downloads token." />
+    <ItemGroup Condition="'$(_BuildMapboxBinding)' == 'true'">
+      <AndroidLibrary Include="$(_MapboxLibs)/*.aar;$(_MapboxLibs)/*.jar"
+                      Exclude="$(_MapboxLibs)/kotlin-*.jar" Bind="true" Pack="false" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(AndroidApplication)' == 'true'">
+      <AndroidLibrary Include="$(_MapboxLibs)/*.aar;$(_MapboxLibs)/*.jar" Bind="false" Pack="false" />
+      <AndroidNativeLibraryNoJniPreload Include="libmapbox-common.so;libmapbox-maps.so" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,43 @@
+repositories {
+    mavenCentral()
+    maven {
+        url = uri('https://api.mapbox.com/downloads/v2/releases/maven')
+        content { includeGroupByRegex 'com\\.mapbox(\\..*)?' }
+        credentials {
+            username = 'mapbox'
+            password = providers.environmentVariable('MAPBOX_DOWNLOADS_TOKEN')
+                .orElse(providers.gradleProperty('MAPBOX_DOWNLOADS_TOKEN')).orNull
+        }
+        authentication { basic(BasicAuthentication) }
+    }
+}
+
+configurations {
+    maps {
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+        }
+    }
+}
+
+dependencies {
+    maps "com.mapbox.maps:android-ndk27:$mapboxVersion"
+
+    // NuGet supplies the other Android and Kotlin dependencies.
+    components.all {
+        allVariants {
+            withDependencies {
+                removeAll { dep ->
+                    !dep.group.startsWith('com.mapbox.') &&
+                        !(dep.group == 'org.jetbrains.kotlin' &&
+                            dep.name in ['kotlin-parcelize-runtime', 'kotlin-android-extensions-runtime'])
+                }
+            }
+        }
+    }
+}
+
+tasks.register('stageNative', Sync) {
+    from configurations.maps
+    into 'libs'
+}

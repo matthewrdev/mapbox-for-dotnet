@@ -744,6 +744,7 @@ SWIFT_PROTOCOL("_TtP13MapboxMapObjC20TMBAnnotationManager_")
 - (void)updateAnnotation:(id <TMBAnnotation> _Nonnull)annotation;
 - (void)removeAnnotation:(id <TMBAnnotation> _Nonnull)annotation;
 - (void)removeAnnotationById:(NSString * _Nonnull)annotationId;
+- (void)removeAnnotationsByIds:(NSArray<NSString *> * _Nonnull)annotationIds;
 - (void)removeAllAnnotations;
 @end
 
@@ -1429,6 +1430,7 @@ SWIFT_CLASS("_TtC13MapboxMapObjC26TMBCircleAnnotationManager")
 - (void)updateAnnotation:(id <TMBAnnotation> _Nonnull)annotation;
 - (void)removeAnnotation:(id <TMBAnnotation> _Nonnull)annotation;
 - (void)removeAnnotationById:(NSString * _Nonnull)annotationId;
+- (void)removeAnnotationsByIds:(NSArray<NSString *> * _Nonnull)annotationIds;
 - (void)removeAllAnnotations;
 @end
 
@@ -5666,6 +5668,7 @@ SWIFT_CLASS("_TtC13MapboxMapObjC25TMBPointAnnotationManager")
 - (void)updateAnnotation:(id <TMBAnnotation> _Nonnull)annotation;
 - (void)removeAnnotation:(id <TMBAnnotation> _Nonnull)annotation;
 - (void)removeAnnotationById:(NSString * _Nonnull)annotationId;
+- (void)removeAnnotationsByIds:(NSArray<NSString *> * _Nonnull)annotationIds;
 - (void)removeAllAnnotations;
 @end
 
@@ -5773,6 +5776,7 @@ SWIFT_CLASS("_TtC13MapboxMapObjC27TMBPolygonAnnotationManager")
 - (void)updateAnnotation:(id <TMBAnnotation> _Nonnull)annotation;
 - (void)removeAnnotation:(id <TMBAnnotation> _Nonnull)annotation;
 - (void)removeAnnotationById:(NSString * _Nonnull)annotationId;
+- (void)removeAnnotationsByIds:(NSArray<NSString *> * _Nonnull)annotationIds;
 - (void)removeAllAnnotations;
 @end
 
@@ -5882,6 +5886,7 @@ SWIFT_CLASS("_TtC13MapboxMapObjC28TMBPolylineAnnotationManager")
 - (void)updateAnnotation:(id <TMBAnnotation> _Nonnull)annotation;
 - (void)removeAnnotation:(id <TMBAnnotation> _Nonnull)annotation;
 - (void)removeAnnotationById:(NSString * _Nonnull)annotationId;
+- (void)removeAnnotationsByIds:(NSArray<NSString *> * _Nonnull)annotationIds;
 - (void)removeAllAnnotations;
 @end
 

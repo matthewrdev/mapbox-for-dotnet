@@ -1006,6 +1006,9 @@ namespace MapboxMapsObjC
         [Export("removeAnnotationById:")]
         void RemoveAnnotationById(string annotationId);
 
+        [Export("removeAnnotationsByIds:")]
+        void RemoveAnnotationsByIds(string[] annotationIds);
+
         // - (void)removeAllAnnotations;
         [Export("removeAllAnnotations")]
         void RemoveAllAnnotations();

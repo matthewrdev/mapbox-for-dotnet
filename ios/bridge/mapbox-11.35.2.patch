@@ -1730,3 +1730,69 @@
  //
  //  TMBDefaultViewportTransitionOptions.swift
  //  MapboxMapObjC
+--- a/Annotations/Generated/TMBCircleAnnotationManager.swift
++++ b/Annotations/Generated/TMBCircleAnnotationManager.swift
+@@ -156,6 +156,11 @@
+             item.id == annotationId
+         })
+     }
++    @objc public func removeAnnotationsByIds(_ annotationIds: [String]) {
++        guard !annotationIds.isEmpty else { return }
++        let ids = Set(annotationIds)
++        origin.annotations.removeAll { ids.contains($0.id) }
++    }
+     @objc public func removeAllAnnotations() {
+         self.origin.annotations.removeAll()
+     }
+--- a/Annotations/Generated/TMBPointAnnotationManager.swift
++++ b/Annotations/Generated/TMBPointAnnotationManager.swift
+@@ -382,6 +382,11 @@
+             item.id == annotationId
+         })
+     }
++    @objc public func removeAnnotationsByIds(_ annotationIds: [String]) {
++        guard !annotationIds.isEmpty else { return }
++        let ids = Set(annotationIds)
++        origin.annotations.removeAll { ids.contains($0.id) }
++    }
+     @objc public func removeAllAnnotations() {
+         self.origin.annotations.removeAll()
+     }
+--- a/Annotations/Generated/TMBPolygonAnnotationManager.swift
++++ b/Annotations/Generated/TMBPolygonAnnotationManager.swift
+@@ -144,6 +144,11 @@
+             item.id == annotationId
+         })
+     }
++    @objc public func removeAnnotationsByIds(_ annotationIds: [String]) {
++        guard !annotationIds.isEmpty else { return }
++        let ids = Set(annotationIds)
++        origin.annotations.removeAll { ids.contains($0.id) }
++    }
+     @objc public func removeAllAnnotations() {
+         self.origin.annotations.removeAll()
+     }
+--- a/Annotations/Generated/TMBPolylineAnnotationManager.swift
++++ b/Annotations/Generated/TMBPolylineAnnotationManager.swift
+@@ -194,6 +194,11 @@
+             item.id == annotationId
+         })
+     }
++    @objc public func removeAnnotationsByIds(_ annotationIds: [String]) {
++        guard !annotationIds.isEmpty else { return }
++        let ids = Set(annotationIds)
++        origin.annotations.removeAll { ids.contains($0.id) }
++    }
+     @objc public func removeAllAnnotations() {
+         self.origin.annotations.removeAll()
+     }
+--- a/Annotations/TMBAnnotationManager.swift
++++ b/Annotations/TMBAnnotationManager.swift
+@@ -31,6 +31,7 @@
+     func updateAnnotation(_ annotation: TMBAnnotation);
+     func removeAnnotation(_ annotation: TMBAnnotation);
+     func removeAnnotationById(_ annotationId: String);
++    func removeAnnotationsByIds(_ annotationIds: [String]);
+     func removeAllAnnotations();
+ }
+ 
